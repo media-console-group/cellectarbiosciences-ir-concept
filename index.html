@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
+<title>Cellectar Biosciences, Inc. (Nasdaq: CLRB) | Investor Relations Concept</title>
+<meta name="description" content="An independent design concept for the Cellectar Biosciences (Nasdaq: CLRB) investor relations page. Not affiliated with Cellectar Biosciences, Inc.; the official IR site is https://www.cellectar.com/investors.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Serif:opsz,wght@8..144,300;8..144,400;8..144,500;8..144,600&amp;family=Mulish:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+/* mc:tokens */
+:root{
+  /* palette.mjs --brand "#1b365d,#8cc646" --strategy drenched  (drenched)
+     accent   #8cc646 oklch(0.761 0.169 130.4)
+     deep     #1b365d oklch(0.333 0.077 257.7)
+     measured: white on --accent-ink 6.84:1, --accent-ink on --paper 6.65:1, --text-mid on --tint 5.65:1 */
+  --H: 257.7; --Hn: 257.7;
+  --accent:        oklch(0.761 0.169 130.4); /* bright: fills on light stock; text only on dark where --check proves >= 4.5; real */
+  --accent-lo:     oklch(0.761 0.169 130.4 / 0.14);
+  --accent-lt:     oklch(0.86 0.135 130.4); /* bright accent ON dark surfaces */
+  --accent-ink:    oklch(0.42 0.095 257.7); /* TEXT, links, primary-button background: the real logo navy family (hand override; lime stays fills only) */
+  --accent-ink-d:  oklch(0.35 0.085 257.7); /* hover */
+  --ink:           oklch(0.26 0.029 257.7); /* headings */
+  --deep:          oklch(0.333 0.077 257.7); /* permanently dark band; real */
+  --deep-2:        oklch(0.263 0.061 257.7); /* gravest band / footer */
+  --paper:         oklch(0.99 0.004 257.7);
+  --card:          oklch(0.996 0.001 257.7);
+  --tint:          oklch(0.965 0.016 257.7); /* .sec-tint band, concept note, card interiors */
+  --tint-2:        oklch(0.91 0.035 257.7); /* borders, ghost outlines, the darker of two light bands */
+  --text:          oklch(0.31 0.029 257.7);
+  --text-mid:      oklch(0.49 0.029 257.7);
+  --line:          oklch(0.30 0.010 257.7 / 0.13);
+  --line-d:        oklch(0.98 0.009 257.7 / 0.14);
+  /* surface-slot defaults (foundation surface block); retune in surface.css */
+  --sheet-edge:    oklch(0.35 0.085 257.7 / 0.26);
+  --blind:         oklch(1.00 0.000 0 / 0.5);
+  --blind-k:       oklch(1.00 0.000 0 / 0.85);
+  --sheet-neg:     oklch(0.98 0.009 257.7 / 0.05);
+  --serif:         'Roboto Serif', Georgia, serif;
+  --sans:          'Mulish', system-ui, sans-serif;
+  --mono:          'Roboto Mono', ui-monospace, monospace;
+  --wrap: 1140px; --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* mc:substrate 9576b9be1505 */
+/* mediaconsole substrate: inlined by scripts/scaffold.mjs, identical on every page. Never edit or retype it;
+   override in page/layer.css or page/surface.css (both load after it). Band: all. Hue-parametric: colours are
+   tokens or oklch(... var(--Hn)). Integrity: opaque nav, content visible without JS, print and forced-colors safe. */
+:where(:root){--wrap:1140px;--ease:cubic-bezier(0.22, 1, 0.36, 1)}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;scroll-padding-top:88px}
+body{font-family:var(--sans);color:var(--text);background:var(--paper);font-size:16px;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none} img,svg{display:block;max-width:100%} button{font:inherit;cursor:pointer}
+::selection{background:var(--accent-lt);color:var(--deep)}
+:focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px;border-radius:2px}
+.sec-dark :focus-visible,.snapshot :focus-visible,footer :focus-visible{outline-color:var(--accent-lt)}
+.wrap{width:min(var(--wrap),100% - 44px);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:200;background:var(--deep);color:#fff;padding:10px 16px;border-radius:6px;font-size:.85rem;transition:top .2s var(--ease)}
+.skip-link:focus{top:12px}
+.concept-note{background:var(--tint);color:var(--accent-ink-d);font-size:.78rem;text-align:center;padding:8px 16px;position:relative;z-index:101}
+.concept-note a{color:inherit;font-weight:600;text-decoration:underline}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.01em;color:var(--ink)}
+h1{font-size:clamp(2.35rem,5.3vw,4rem)} h2{font-size:clamp(1.7rem,3.4vw,2.5rem)} h3{font-size:clamp(1.15rem,2vw,1.4rem)}
+p{max-width:68ch}
+.eyebrow{font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-ink);display:inline-flex;align-items:center;gap:9px;margin-bottom:16px}
+.eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.lead{font-size:clamp(1.08rem,1.7vw,1.3rem);line-height:1.55;color:var(--text-mid)}
+/* four house buttons: primary + ghost on light stock, primary-light + ghost-light on dark stock.
+   Text on dark uses --accent-lt, never --accent (D16: --accent may be a mid-L real brand colour; it is a fill). */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:11px 22px;border-radius:8px;font-family:var(--sans);font-size:.82rem;font-weight:600;letter-spacing:.02em;border:1.5px solid transparent;background:transparent;transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease)}
+.btn:hover{transform:translateY(-1px)} .btn .arw{font-family:var(--mono);transition:transform .2s var(--ease)} .btn:hover .arw{transform:translateX(3px)}
+.btn-primary{background:var(--accent-ink);color:#fff} .btn-primary:hover{background:var(--accent-ink-d)}
+.btn-ghost{border-color:var(--tint-2);color:var(--accent-ink)} .btn-ghost:hover{background:var(--tint);border-color:var(--accent-ink)}
+.btn-primary-light{background:var(--accent-lt);color:var(--deep)} .btn-primary-light:hover{background:var(--tint)}
+.btn-ghost-light{border-color:oklch(0.98 0.01 var(--Hn)/.4);color:#fff} .btn-ghost-light:hover{background:oklch(0.98 0.01 var(--Hn)/.1)}
+/* nav: opaque by rule (no translucency, no blur); markup is emitted by scaffold.mjs from page.json */
+.site-nav{position:sticky;top:0;z-index:100;background:var(--paper);border-bottom:1px solid var(--line);transition:box-shadow .3s var(--ease)}
+.site-nav.scrolled{box-shadow:0 6px 24px oklch(0.3 0.02 var(--Hn)/.07)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.nav-brand{display:flex;align-items:center;gap:12px;min-height:44px;min-width:0}
+.nav-logo{display:flex;align-items:center;flex:none}
+.nav-logo img{height:26px;width:auto}
+.nav-name{font-family:var(--serif);font-size:1.2rem;line-height:1.1;color:var(--ink)}
+.nav-tick{font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;color:var(--text-mid);border:1px solid var(--line);border-radius:5px;padding:4px 8px}
+.nav-links{display:flex;align-items:center;gap:24px;list-style:none}
+.nav-links a:not(.btn){font-size:.86rem;font-weight:500;color:var(--text-mid);transition:color .2s var(--ease)}
+.nav-links a:not(.btn):hover{color:var(--accent-ink)}
+.nav-links a.active{color:var(--ink);text-decoration:underline;text-underline-offset:7px;text-decoration-color:var(--accent);text-decoration-thickness:2px}
+.nav-burger{display:none;flex-direction:column;gap:5px;width:44px;height:44px;align-items:center;justify-content:center;background:none;border:none}
+.nav-burger span{width:22px;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s var(--ease),opacity .2s}
+.nav-burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+/* bands: FLAT FILLS, the floor only; page/surface.css must override them (verify FAILs flat pages) */
+main{display:block;overflow-x:clip}   /* a translated reveal or wide motif can never widen the page */
+main>section{padding:clamp(56px,8vw,104px) 0}
+.sec-white{background:var(--paper)} .sec-tint{background:var(--tint)}
+.sec-dark{background:var(--deep);color:oklch(0.9 0.008 var(--Hn))}
+.sec-dark h1,.sec-dark h2,.sec-dark h3{color:#fff} .sec-dark .eyebrow{color:var(--accent-lt)} .sec-dark .eyebrow::before{background:var(--accent)}
+.sec-dark .lead{color:oklch(0.86 0.01 var(--Hn))}
+.sec-head{max-width:660px;margin-bottom:clamp(36px,5vw,56px)} .sec-head p{margin-top:14px}
+/* data sits on its own plate: table.fin cells are transparent, never paint a band behind figures */
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table.fin{width:100%;border-collapse:collapse;min-width:540px;font-size:.92rem}
+table.fin caption{text-align:left;font-family:var(--mono);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--text-mid);padding:14px 20px;border-bottom:1px solid var(--line);background:var(--card)}
+table.fin th,table.fin td{text-align:left;padding:14px 20px;border-bottom:1px solid var(--line)}
+table.fin tbody tr:last-child td{border-bottom:none}
+table.fin td.num{font-family:var(--mono);text-align:right;color:var(--ink);font-weight:500}
+table.fin thead th{font-weight:700;color:var(--ink);background:var(--card)}
+footer{background:var(--deep);color:oklch(0.76 0.008 var(--Hn));padding:56px 0 28px}
+.fls{padding:32px 0 0;font-size:.78rem;line-height:1.7;color:oklch(0.68 0.008 var(--Hn));max-width:98ch} .fls b{color:oklch(0.85 0.01 var(--Hn))}
+.fls a{color:inherit;text-decoration:underline} .fls+.fls{padding-top:14px}
+.market-note{padding-top:18px;margin-top:18px;border-top:1px solid var(--line-d);font-size:.72rem;line-height:1.7;color:oklch(0.68 0.008 var(--Hn))}
+/* reveal: hidden only once motion.js has set html.js, so no-JS and JS failure show everything.
+   Direction variants set --reveal-from (components/motion-extra.css); stagger with style="--d:.08s". */
+.reveal{transition:opacity .65s var(--ease),transform .65s var(--ease);transition-delay:var(--d,0s)}
+.js .reveal:not(.in){opacity:0;transform:var(--reveal-from,translateY(20px))}
+/* motif pause: motion.js toggles .paused on #hero-motif off-screen, in a hidden tab, or via [data-motif-toggle] */
+.paused,.paused::before,.paused::after,.paused *,.paused *::before,.paused *::after{animation-play-state:paused!important}
+@media (max-width:900px){
+  .nav-burger{display:flex}
+  .nav-links{position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:2px;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 22px 20px;opacity:0;transform:translateY(-10px);visibility:hidden;pointer-events:none;transition:opacity .28s var(--ease),transform .28s var(--ease),visibility .28s;box-shadow:0 16px 30px oklch(0.3 0.02 var(--Hn)/.08)}
+  .nav-links.open{opacity:1;transform:none;visibility:visible;pointer-events:auto}
+  .nav-links li{width:100%} .nav-links a:not(.btn){display:block;padding:12px 0} .nav-links .btn{margin-top:10px;display:inline-flex}
+}
+@media (max-width:768px){ .footer-links a,.contact-col a{min-height:44px;display:flex;align-items:center} }   /* 44px tap targets; (0,1,1) so layer.css can restyle */
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important}
+  .reveal{transition:none} .js .reveal:not(.in){opacity:1;transform:none}
+  .btn:hover{transform:none} [class*="motif"]{animation:none!important} [data-motif-toggle]{display:none}
+}
+/* print (D12): decoration off, every reveal shown, dark bands re-inked dark-on-white (backgrounds may not print).
+   A custom dark band must carry .sec-dark so this, its focus ring and its heading colour all apply. */
+@media print{
+  *,*::before,*::after{background-image:none!important;box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
+  .site-nav{position:static} .nav-burger,.skip-link,[data-motif-toggle]{display:none!important}
+  .js .reveal:not(.in){opacity:1!important;transform:none!important}
+  .sec-dark,.sec-dark *,.hero,.hero *,.snapshot,.snapshot *,footer,footer *{background-color:transparent!important;color:#111!important;border-color:#bbb!important}
+  .sec-white,.sec-tint,.sec-dark,footer{background-color:#fff!important;border-top:1px solid #bbb}
+  .btn{background:transparent!important;color:#111!important;border-color:#111!important}
+  .table-scroll{overflow:visible;background:#fff!important}
+  main>section{padding:28px 0}
+}
+/* forced colors: the UA repaints every band to Canvas, so bands get a system seam instead */
+@media (forced-colors:active){
+  .sec-white,.sec-tint,.sec-dark,footer{background-image:none;border-top:1px solid CanvasText}
+  .btn{border-color:ButtonText}
+  .nav-burger span{forced-color-adjust:none;background:CanvasText}
+  .table-scroll{border-color:CanvasText}
+}
+/* mc:nav (computed: the listing chip stops fitting beside logo + burger) */
+@media (max-width:343px){.nav-tick{display:none}}
+/* mc:layer */
+/* ===== Cellectar: centered-spine, drenched logo navy, lime raft accent ===== */
+body{font-family:var(--sans)}
+h1,h2,h3{font-weight:400;letter-spacing:-.018em}
+.fine{font-size:.94rem;color:var(--text-mid)}
+.intro{text-align:center;max-width:980px;margin:0 auto clamp(24px,3vw,36px)}
+#pipeline,#team,#investors{padding-top:clamp(56px,6vw,76px)}
+.intro .eyebrow{justify-content:center}
+.intro h2{margin:0 auto}
+
+/* footnotes */
+sup.fn{font-size:.62em;line-height:0;vertical-align:super;margin-left:1px}
+sup.fn a{font-family:var(--mono);font-weight:500;color:var(--accent-ink);text-decoration:none;padding:0 1px}
+sup.fn a:hover{text-decoration:underline}
+sup.fn+sup.fn::before{content:",";color:var(--text-mid)}
+.sec-dark sup.fn a,.field sup.fn a{color:var(--accent-lt)}
+.sec-dark sup.fn+sup.fn::before,.field sup.fn+sup.fn::before{color:oklch(0.8 0.02 var(--Hn))}
+.clover sup.fn a{color:var(--deep)}
+
+/* ---------- hero: centred spine over a full-bleed membrane ---------- */
+.hero{position:relative;overflow:hidden;padding:clamp(48px,5.5vw,72px) 0 0!important;text-align:center}
+.motif-field{position:absolute;inset:-20% -10% 30%;pointer-events:none;
+  background:radial-gradient(42% 46% at 22% 30%,oklch(0.5 0.1 257.7 / .45),transparent 70%),
+             radial-gradient(36% 40% at 80% 24%,oklch(0.76 0.169 130.4 / .10),transparent 72%);
+  animation:motif-drift 26s ease-in-out infinite alternate}
+@keyframes motif-drift{from{transform:translate3d(-2%,-1%,0)}to{transform:translate3d(2%,1.5%,0)}}
+.hero-head{position:relative}
+.hero .eyebrow{justify-content:center}
+.hero h1{font-size:clamp(2.4rem,5.8vw,4.7rem);font-weight:300;line-height:1.04;max-width:none;margin:0 auto 22px;color:#fff}
+@media (min-width:901px){.hero h1 .l{display:block}}
+@media (max-width:900px){.hero h1{max-width:16ch}}
+.hero .lead{max-width:74ch;margin:0 auto}
+.hero-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px}
+.hero-membrane{position:relative;margin:clamp(28px,4vw,44px) 0 0;height:clamp(170px,21vw,300px)}
+.membrane{display:block;width:100%;height:100%}
+.motif-toggle{position:absolute;right:max(22px,calc((100% - var(--wrap))/2));bottom:12px;min-height:44px;padding:0 14px;border-radius:8px;
+  font:500 .72rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#e4edf9;background:oklch(0.22 0.05 257.7 / .7);border:1px solid oklch(1 0 0 / .22);cursor:pointer}
+.motif-toggle:hover{background:oklch(0.22 0.05 257.7 / .95)}
+/* PDC choreography. Base state = docked and flipped inside the cell (the final frame). */
+.motif-pdc{transform-box:view-box;animation:motif-dock 9s var(--ease) infinite}
+.motif-pdc-1{animation-delay:-3s}.motif-pdc-2{animation-delay:-6s}
+@keyframes motif-dock{
+  0%{transform:translateY(-150px);opacity:0}
+  14%{opacity:1}
+  42%{transform:translateY(-88px)}
+  60%{transform:translateY(0)}
+  100%{transform:translateY(0);opacity:1}}
+.motif-pulse{transform-box:fill-box;transform-origin:center;opacity:0;animation:motif-pulse 9s ease-out infinite}
+.motif-pulse-1{animation-delay:-3s}.motif-pulse-2{animation-delay:-6s}
+@keyframes motif-pulse{0%,60%{transform:scale(.6);opacity:0}64%{opacity:.85}88%,100%{transform:scale(3.4);opacity:0}}
+.proof{position:relative;list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid oklch(1 0 0 / .14)}
+.proof li{padding:26px 22px 34px;text-align:left;border-left:1px solid oklch(1 0 0 / .14)}
+.proof li:first-child{border-left:0;padding-left:0}
+.proof b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(1.35rem,2.2vw,1.75rem);color:#fff;margin-bottom:6px}
+.proof b::before{content:"";display:block;width:28px;height:3px;border-radius:2px;background:var(--accent);margin-bottom:14px}
+.proof span{display:block;font-size:.92rem;line-height:1.5;color:oklch(0.86 0.012 var(--Hn))}
+
+/* ---------- full-bleed split (E10) ---------- */
+main>section.split-band{padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.half{position:relative;margin:0;min-width:0}
+.half.text{padding:clamp(56px,7vw,100px) 22px;display:flex;align-items:center}
+.half-in{max-width:540px;width:100%}
+.split-band>.half:first-child .half-in{margin-left:auto}
+.split-band>.half:first-child.text,.split-band>.half:first-child.field{padding-right:clamp(32px,5vw,72px)}
+.split-band>.half:last-child.text{padding-left:clamp(32px,5vw,72px)}
+.half.photo{background:#e3e3e3;overflow:hidden}
+#platform .half.photo{background:#eef3fa}
+.half.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+#platform .half.photo img{object-fit:contain;padding:0}
+#platform .half.photo figcaption{background:none;color:var(--text-mid)}
+.half.photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 22px 14px;font:400 .72rem/1.3 var(--mono);letter-spacing:.06em;color:#fff;
+  background:linear-gradient(to top,oklch(0.2 0.04 257.7 / .72),transparent)}
+
+/* platform */
+#platform h2{margin-bottom:18px}
+.steps{list-style:none;margin:24px 0 22px;padding:0;border-top:1px solid var(--line)}
+.steps li{position:relative;padding:14px 0 14px 54px;border-bottom:1px solid var(--line);line-height:1.55}
+.steps i{position:absolute;left:0;top:15px;font:500 .8rem/1.6 var(--mono);font-style:normal;color:var(--accent-ink);
+  padding-bottom:2px;border-bottom:2px solid var(--accent)}
+.steps b{color:var(--ink);font-weight:700}
+
+/* ---------- CLOVER-WaM statement band: the lime of the logomark ---------- */
+.clover{background-color:var(--accent);color:var(--deep-2);text-align:center}
+.clover-in{max-width:900px}
+.clover .eyebrow{justify-content:center;color:var(--deep-2)}
+.clover .eyebrow::before{background:var(--deep)}
+.giant{font-family:var(--serif);font-weight:300;font-size:clamp(5.4rem,17vw,12.5rem);line-height:.9;letter-spacing:-.04em;color:var(--deep-2);margin:6px auto 10px;max-width:none}
+.clover h2{color:var(--deep-2);font-size:clamp(1.4rem,2.8vw,2.1rem);max-width:34ch;margin:0 auto 18px}
+.clover-note{margin:0 auto;max-width:62ch;color:var(--deep-2);font-size:.98rem;line-height:1.6}
+.trio{margin:30px auto 28px;padding:22px 0;max-width:42ch;font-family:var(--serif);font-weight:300;font-size:clamp(1.35rem,2.6vw,2rem);line-height:1.45;color:var(--deep-2);
+  border-top:1px solid oklch(0.263 0.061 257.7 / .45);border-bottom:1px solid oklch(0.263 0.061 257.7 / .45)}
+.trio b{font-weight:500;white-space:nowrap}
+
+/* ---------- path to approval: navy field | text ---------- */
+.approval .field{background-color:var(--deep);color:oklch(0.9 0.008 var(--Hn));padding:clamp(56px,7vw,100px) clamp(32px,5vw,72px) clamp(56px,7vw,100px) 22px;display:flex;align-items:center}
+.field .eyebrow{color:var(--accent-lt)} .field .eyebrow::before{background:var(--accent)}
+.big{font-family:var(--serif);font-weight:300;font-size:clamp(3.6rem,8.5vw,6.6rem);line-height:.95;letter-spacing:-.03em;color:var(--accent-lt);margin:4px 0 14px}
+.field p{color:oklch(0.9 0.008 var(--Hn))}
+.lines{margin:28px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid oklch(1 0 0 / .16)}
+.lines div{padding:16px 16px 0 0}
+.lines div+div{padding-left:18px;border-left:1px solid oklch(1 0 0 / .16)}
+.lines dt{font-family:var(--serif);font-size:1.9rem;color:#fff;line-height:1.1}
+.lines dd{margin:4px 0 0;font-size:.9rem;color:oklch(0.86 0.012 var(--Hn))}
+.approval .text{background-color:var(--paper)}
+.approval h2{margin-bottom:8px}
+.path{list-style:none;margin:20px 0 0;padding:0}
+.path li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.path i{font:500 .8rem/1.7 var(--mono);font-style:normal;color:var(--accent-ink);padding-bottom:2px;border-bottom:2px solid var(--accent);height:max-content;width:max-content}
+.path p{margin:0;line-height:1.55}
+
+/* ---------- pipeline (the one data display) ---------- */
+.pipe{border-top:2px solid var(--deep)}
+.pipe-scale,.pipe-row{display:grid;grid-template-columns:200px 210px minmax(0,1fr);column-gap:24px;align-items:center}
+.pipe-scale{padding:12px 0;border-bottom:1px solid var(--tint-2)}
+.pipe-scale span{font:500 .72rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text-mid)}
+.pipe-scale>span{grid-column:1 / 3}
+.pipe-scale .stages{grid-column:3;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.stages span{padding-left:8px;border-left:1px solid var(--tint-2)}
+.pipe-row{padding:18px 0 16px;border-bottom:1px solid var(--tint-2);row-gap:6px}
+.pipe-name b{display:block;font-family:var(--serif);font-weight:500;font-size:1.12rem;color:var(--ink)}
+.pipe-name span{font:400 .74rem/1.4 var(--mono);color:var(--text-mid)}
+.pipe-ind{font-weight:700;color:var(--ink);font-size:.95rem}
+.pipe-track{position:relative;height:16px;border-radius:9px;background:
+  linear-gradient(90deg,transparent calc(25% - 1px),oklch(1 0 0) calc(25% - 1px) calc(25% + 1px),transparent calc(25% + 1px) calc(50% - 1px),oklch(1 0 0) calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px) calc(75% - 1px),oklch(1 0 0) calc(75% - 1px) calc(75% + 1px),transparent calc(75% + 1px)),
+  var(--tint-2)}
+.bar{position:absolute;top:0;bottom:0;left:0;width:calc(var(--to) * 25%);border-radius:9px;background:linear-gradient(90deg,var(--deep) 0,oklch(0.42 0.095 257.7) 70%,var(--accent) 100%)}
+.bar.next{left:calc(var(--from) * 25%);width:calc((var(--to) - var(--from)) * 25%);background:repeating-linear-gradient(135deg,var(--accent) 0 5px,oklch(0.86 0.135 130.4 / .35) 5px 10px);border-radius:0 9px 9px 0}
+.pipe-note{grid-column:3;margin:0;font-size:.9rem;line-height:1.5;color:var(--text-mid);max-width:none}
+
+/* ---------- team ---------- */
+.people{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.person{background:var(--card);border:1px solid var(--tint-2);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.person img{display:block;width:100%;height:auto;aspect-ratio:4/4.3;object-fit:cover;object-position:50% 18%;flex:none;min-height:0}
+.person div{padding:20px 22px 24px}
+.person h3{margin:0 0 4px}
+.person .role{font:500 .74rem/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink);margin:0 0 12px}
+.person p{font-size:.94rem;line-height:1.55;margin:0}
+
+/* ---------- investors (dark) ---------- */
+.figs{list-style:none;margin:0 0 clamp(36px,5vw,56px);padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid oklch(1 0 0 / .16);border-bottom:1px solid oklch(1 0 0 / .16)}
+.figs li{padding:26px 22px;border-left:1px solid oklch(1 0 0 / .16);text-align:center}
+.figs li:first-child{border-left:0}
+.figs b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(2.4rem,5vw,3.8rem);line-height:1;color:var(--accent-lt);margin-bottom:10px}
+.figs span{font-size:.92rem;color:oklch(0.88 0.01 var(--Hn))}
+.inv-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,4vw,56px)}
+.inv-grid h3{font-size:1.2rem;margin:0 0 14px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
+.actions h3{grid-column:1 / -1}
+.act{display:block;padding:18px 18px 20px;border-radius:12px;background:oklch(0.29 0.066 257.7);border:1px solid oklch(1 0 0 / .14);text-decoration:none;min-height:44px;transition:background .2s,border-color .2s}
+.act:hover{background:oklch(0.31 0.07 257.7);border-color:var(--accent)}
+.act b{display:block;color:#fff;font-weight:700;margin-bottom:4px}
+.act b::after{content:"\00a0\2192";color:var(--accent-lt)}
+.act span{font-size:.86rem;color:oklch(0.86 0.012 var(--Hn))}
+.news ol{list-style:none;margin:0;padding:0;border-top:1px solid oklch(1 0 0 / .16)}
+.news li{padding:14px 0;border-bottom:1px solid oklch(1 0 0 / .16)}
+.news time{display:block;font:500 .72rem/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-lt);margin-bottom:4px}
+.news a{color:#fff;text-decoration:none;line-height:1.45}
+.news a:hover{text-decoration:underline}
+.contact{margin:18px 0 0;font-size:.9rem;color:oklch(0.86 0.012 var(--Hn))}
+.contact a{color:#fff}
+
+/* ---------- footer ---------- */
+footer{background:var(--deep-2)}
+.foot-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding-bottom:26px;border-bottom:1px solid var(--line-d)}
+.foot-logo{height:46px;width:auto;display:block}
+.footer-links{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0;max-width:none}
+.footer-links a{color:oklch(0.92 0.02 257.7);font-size:.86rem;text-decoration:underline;text-underline-offset:3px}
+.sources-wrap{margin:28px 0 26px;padding-bottom:22px;border-bottom:1px solid oklch(1 0 0 / .12)}
+.sources-h{font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:oklch(0.86 0.03 257.7);margin:0 0 10px}
+.sources{margin:0;padding-left:1.6em;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;row-gap:6px;font-size:.8rem;line-height:1.5;color:oklch(0.84 0.02 257.7)}
+.sources li{scroll-margin-top:96px}
+.sources li:target{color:#fff}
+.sources a{color:#fff;text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  main>section.split-band{grid-template-columns:minmax(0,1fr)}
+  .half.photo{aspect-ratio:3/2;min-height:0}
+  .split-band>.half .half-in{margin:0 auto!important;max-width:600px}
+  .half.text,.approval .field{padding:48px 22px!important}
+  .proof{grid-template-columns:minmax(0,1fr)}
+  .proof li{border-left:0;border-top:1px solid oklch(1 0 0 / .14);padding:20px 0 22px}
+  .proof li:first-child{border-top:0}
+  .people{grid-template-columns:minmax(0,1fr);max-width:440px;margin:0 auto}
+  .figs{grid-template-columns:minmax(0,1fr)}
+  .figs li{border-left:0;border-top:1px solid oklch(1 0 0 / .16)}
+  .figs li:first-child{border-top:0}
+  .inv-grid{grid-template-columns:minmax(0,1fr)}
+  .pipe-scale,.pipe-row{grid-template-columns:minmax(0,1fr)}
+  .pipe-scale>span{display:none}
+  .stages span{font-size:.62rem;letter-spacing:.04em;padding-left:5px}
+  .pipe-scale .stages,.pipe-note{grid-column:1}
+  .sources{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:700px){
+  .mb-lab,.eb-x{display:none}
+
+  .actions{grid-template-columns:minmax(0,1fr)}
+  .lines{grid-template-columns:minmax(0,1fr)}
+  .lines div+div{border-left:0;padding-left:0;border-top:1px solid oklch(1 0 0 / .16);margin-top:16px}
+  .path li{grid-template-columns:minmax(0,1fr);gap:8px}
+}
+/* mc:surface */
+/* Surface system, derived from the signature: a membrane is a ruled sheet of lipid heads.
+   Light stock (white): head wash on top, then printed dark trim hairlines 11px inside each edge.
+   Tinted stock (pipeline): BLIND WHITE ledger, 19px minor / 95px major (polarity flip: white ruling on tint).
+   Dark stock (hero, investors, navy field): negative ruling at very low alpha plus brand-hue fields.
+   Lime statement band: a white sheen only (lightening raises navy-on-lime contrast; never darken it). */
+
+/* --- white stock: wash first (on top), ink last (under) --- */
+.sec-white{
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(to bottom,var(--tint) 0,oklch(0.99 0.004 257.7 / 0) 230px),
+    linear-gradient(var(--sheet-edge),var(--sheet-edge)),
+    linear-gradient(var(--sheet-edge),var(--sheet-edge));
+  background-size:100% 100%,1px 100%,1px 100%;
+  background-position:0 0,11px 0,calc(100% - 11px) 0;
+  background-repeat:no-repeat}
+/* trim lines sit at x = 11 and W - 12; .wrap is 100% - 44px, so no glyph reaches them */
+
+/* --- tinted stock: blind white ledger --- */
+.sec-tint{
+  background-color:var(--tint);
+  background-image:
+    linear-gradient(to bottom,var(--blind-k) 0 1px,transparent 1px),
+    linear-gradient(to bottom,var(--blind) 0 1px,transparent 1px),
+    radial-gradient(60% 80% at 50% 0,oklch(1 0 0 / .55),transparent 70%);
+  background-size:100% 95px,100% 19px,100% 100%;
+  background-position:0 0,0 0,0 0}
+
+/* --- dark stock --- */
+.hero.sec-dark{
+  background-color:var(--deep);
+  background-image:
+    linear-gradient(to bottom,oklch(0.333 0.077 257.7 / 0) 55%,oklch(0.263 0.061 257.7 / .9) 100%),
+    repeating-linear-gradient(90deg,var(--sheet-neg) 0 1px,transparent 1px 95px)}
+.investors.sec-dark{
+  background-color:var(--deep-2);
+  background-image:
+    radial-gradient(50% 60% at 85% 0,oklch(0.42 0.095 257.7 / .5),transparent 70%),
+    radial-gradient(40% 50% at 8% 100%,oklch(0.76 0.169 130.4 / .07),transparent 72%),
+    repeating-linear-gradient(0deg,var(--sheet-neg) 0 1px,transparent 1px 19px)}
+.approval .field{
+  background-image:
+    radial-gradient(70% 60% at 0 100%,oklch(0.76 0.169 130.4 / .12),transparent 70%),
+    repeating-linear-gradient(0deg,var(--sheet-neg) 0 1px,transparent 1px 19px)}
+
+/* --- lime statement band --- */
+.clover{
+  background-image:
+    radial-gradient(70% 90% at 50% 0,oklch(1 0 0 / .16),transparent 70%),
+    linear-gradient(to bottom,oklch(1 0 0 / .06),oklch(1 0 0 / 0))}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="concept-note">Independent design concept. Not affiliated with Cellectar Biosciences, Inc. Official investor relations: <a href="https://www.cellectar.com/investors" target="_blank" rel="noopener">cellectar.com</a></div>
+
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="nav-brand" href="#hero"><span class="nav-logo"><img src="img/logo.svg" alt="Cellectar Biosciences" width="1800" height="465"></span><span class="nav-tick">Nasdaq: CLRB</span></a>
+    <nav aria-label="Primary">
+      <button class="nav-burger" id="nav-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#platform">Platform</a></li>
+        <li><a href="#clover">Clinical data</a></li>
+        <li><a href="#approval">Path to approval</a></li>
+        <li><a href="#pipeline">Pipeline</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#investors">Investors</a></li>
+        <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001279704&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener">SEC filings</a></li>
+        <li><a class="btn btn-primary" href="https://d1io3yog0oux5.cloudfront.net/_163990776d7242a199dad853cbe5f3b4/cellectar/db/439/5741/pdf/CorpDeck_10.28.26.pdf?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=cellectar-ir-2026-11&amp;utm_content=nav" target="_blank" rel="noopener">Presentation <span class="arw" aria-hidden="true">-&gt;</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section id="hero" class="hero sec-dark">
+  <div class="motif-field" aria-hidden="true"></div>
+  <div class="wrap hero-head">
+    <p class="eyebrow reveal">Nasdaq: CLRB<span class="eb-x">&middot; Late-stage clinical oncology</span></p>
+    <h1 class="reveal" style="--d:.06s"><span class="l">Delivering the next generation</span> <span class="l">of targeted cancer therapies</span></h1>
+    <p class="lead reveal" style="--d:.12s">Cellectar's Phospholipid Drug Conjugate (PDC) platform targets lipid rafts on cancer cell membranes to carry a broad array of payloads into tumor cells. Its lead candidate, iopofosine I 131, achieved the primary endpoint of the pivotal Phase 2b CLOVER-WaM trial in Waldenstr&ouml;m macroglobulinemia.<sup class="fn"><a href="#fn-1" id="fr-1" aria-label="Source 1">1</a></sup></p>
+    <div class="hero-cta reveal" style="--d:.18s">
+      <a class="btn btn-primary-light" href="https://d1io3yog0oux5.cloudfront.net/_163990776d7242a199dad853cbe5f3b4/cellectar/db/439/5741/pdf/CorpDeck_10.28.26.pdf?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=cellectar-ir-2026-11&amp;utm_content=hero" target="_blank" rel="noopener">View Investor Presentation</a>
+      <a class="btn btn-ghost-light" href="https://www.cellectar.com/investors/financial-info/financial-results?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=cellectar-ir-2026-11&amp;utm_content=hero" target="_blank" rel="noopener">Explore Quarterly Results</a>
+    </div>
+  </div>
+  <figure class="hero-membrane">
+<svg id="hero-motif" class="membrane" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><linearGradient id="mb-in" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f2443" stop-opacity="0"/><stop offset=".55" stop-color="#0f2443" stop-opacity=".55"/><stop offset="1" stop-color="#0b1b33" stop-opacity=".85"/></linearGradient><radialGradient id="mb-glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#8cc646" stop-opacity=".55"/><stop offset="1" stop-color="#8cc646" stop-opacity="0"/></radialGradient></defs><polygon points="0,300 0,180.0 24,181.3 48,182.6 72,183.8 96,184.9 120,186.0 144,186.9 168,187.7 192,188.3 216,188.7 240,188.9 264,189.0 288,188.9 312,188.5 336,188.0 360,187.4 384,186.5 408,185.6 432,184.5 456,183.3 480,182.1 504,180.8 528,179.5 552,178.2 576,176.9 600,175.7 624,174.6 648,173.6 672,172.8 696,172.1 720,171.5 744,171.2 768,171.0 792,171.0 816,171.2 840,171.6 864,172.2 888,172.9 912,173.8 936,174.8 960,176.0 984,177.2 1008,178.4 1032,179.7 1056,181.0 1080,182.3 1104,183.6 1128,184.7 1152,185.8 1176,186.7 1200,187.5 1224,188.2 1248,188.6 1272,188.9 1296,189.0 1320,188.9 1344,188.6 1368,188.2 1392,187.5 1416,186.7 1440,185.8 1440,300" fill="url(#mb-in)"/><ellipse cx="330" cy="158.2" rx="102" ry="70" fill="url(#mb-glow)" opacity=".55"/><ellipse cx="800" cy="141.1" rx="115" ry="70" fill="url(#mb-glow)" opacity=".55"/><ellipse cx="1150" cy="155.7" rx="102" ry="70" fill="url(#mb-glow)" opacity=".55"/><path d="M3.6 130.3L3.6 146.3M8.4 130.3L8.4 146.3M3.6 170.3L3.6 154.3M8.4 170.3L8.4 154.3M18.6 131.1L18.6 147.1M23.4 131.1L23.4 147.1M18.6 171.1L18.6 155.1M23.4 171.1L23.4 155.1M33.6 131.9L33.6 147.9M38.4 131.9L38.4 147.9M33.6 171.9L33.6 155.9M38.4 171.9L38.4 155.9M48.6 132.7L48.6 148.7M53.4 132.7L53.4 148.7M48.6 172.7L48.6 156.7M53.4 172.7L53.4 156.7M63.6 133.5L63.6 149.5M68.4 133.5L68.4 149.5M63.6 173.5L63.6 157.5M68.4 173.5L68.4 157.5M78.6 134.2L78.6 150.2M83.4 134.2L83.4 150.2M78.6 174.2L78.6 158.2M83.4 174.2L83.4 158.2M93.6 134.9L93.6 150.9M98.4 134.9L98.4 150.9M93.6 174.9L93.6 158.9M98.4 174.9L98.4 158.9M108.6 135.6L108.6 151.6M113.4 135.6L113.4 151.6M108.6 175.6L108.6 159.6M113.4 175.6L113.4 159.6M123.6 136.2L123.6 152.2M128.4 136.2L128.4 152.2M123.6 176.2L123.6 160.2M128.4 176.2L128.4 160.2M138.6 136.8L138.6 152.8M143.4 136.8L143.4 152.8M138.6 176.8L138.6 160.8M143.4 176.8L143.4 160.8M153.6 137.3L153.6 153.3M158.4 137.3L158.4 153.3M153.6 177.3L153.6 161.3M158.4 177.3L158.4 161.3M168.6 137.7L168.6 153.7M173.4 137.7L173.4 153.7M168.6 177.7L168.6 161.7M173.4 177.7L173.4 161.7M183.6 138.1L183.6 154.1M188.4 138.1L188.4 154.1M183.6 178.1L183.6 162.1M188.4 178.1L188.4 162.1M198.6 138.4L198.6 154.4M203.4 138.4L203.4 154.4M198.6 178.4L198.6 162.4M203.4 178.4L203.4 162.4M213.6 138.7L213.6 154.7M218.4 138.7L218.4 154.7M213.6 178.7L213.6 162.7M218.4 178.7L218.4 162.7M228.6 138.9L228.6 154.9M233.4 138.9L233.4 154.9M228.6 178.9L228.6 162.9M233.4 178.9L233.4 162.9M243.6 139.0L243.6 155.0M248.4 139.0L248.4 155.0M243.6 179.0L243.6 163.0M248.4 179.0L248.4 163.0M401.6 134.1L401.6 151.8M406.4 134.1L406.4 151.8M401.6 177.4L401.6 159.8M406.4 177.4L406.4 159.8M416.6 135.1L416.6 151.1M421.4 135.1L421.4 151.1M416.6 175.1L416.6 159.1M421.4 175.1L421.4 159.1M431.6 134.4L431.6 150.4M436.4 134.4L436.4 150.4M431.6 174.4L431.6 158.4M436.4 174.4L436.4 158.4M446.6 133.7L446.6 149.7M451.4 133.7L451.4 149.7M446.6 173.7L446.6 157.7M451.4 173.7L451.4 157.7M461.6 132.9L461.6 148.9M466.4 132.9L466.4 148.9M461.6 172.9L461.6 156.9M466.4 172.9L466.4 156.9M476.6 132.1L476.6 148.1M481.4 132.1L481.4 148.1M476.6 172.1L476.6 156.1M481.4 172.1L481.4 156.1M491.6 131.3L491.6 147.3M496.4 131.3L496.4 147.3M491.6 171.3L491.6 155.3M496.4 171.3L496.4 155.3M506.6 130.5L506.6 146.5M511.4 130.5L511.4 146.5M506.6 170.5L506.6 154.5M511.4 170.5L511.4 154.5M521.6 129.7L521.6 145.7M526.4 129.7L526.4 145.7M521.6 169.7L521.6 153.7M526.4 169.7L526.4 153.7M536.6 128.9L536.6 144.9M541.4 128.9L541.4 144.9M536.6 168.9L536.6 152.9M541.4 168.9L541.4 152.9M551.6 128.1L551.6 144.1M556.4 128.1L556.4 144.1M551.6 168.1L551.6 152.1M556.4 168.1L556.4 152.1M566.6 127.3L566.6 143.3M571.4 127.3L571.4 143.3M566.6 167.3L566.6 151.3M571.4 167.3L571.4 151.3M581.6 126.5L581.6 142.5M586.4 126.5L586.4 142.5M581.6 166.5L581.6 150.5M586.4 166.5L586.4 150.5M596.6 125.8L596.6 141.8M601.4 125.8L601.4 141.8M596.6 165.8L596.6 149.8M601.4 165.8L601.4 149.8M611.6 125.1L611.6 141.1M616.4 125.1L616.4 141.1M611.6 165.1L611.6 149.1M616.4 165.1L616.4 149.1M626.6 124.4L626.6 140.4M631.4 124.4L631.4 140.4M626.6 164.4L626.6 148.4M631.4 164.4L631.4 148.4M641.6 123.8L641.6 139.8M646.4 123.8L646.4 139.8M641.6 163.8L641.6 147.8M646.4 163.8L646.4 147.8M656.6 123.2L656.6 139.2M661.4 123.2L661.4 139.2M656.6 163.2L656.6 147.2M661.4 163.2L661.4 147.2M671.6 122.7L671.6 138.7M676.4 122.7L676.4 138.7M671.6 162.7L671.6 146.7M676.4 162.7L676.4 146.7M686.6 122.3L686.6 138.3M691.4 122.3L691.4 138.3M686.6 162.3L686.6 146.3M691.4 162.3L691.4 146.3M701.6 121.9L701.6 137.9M706.4 121.9L706.4 137.9M701.6 161.9L701.6 145.9M706.4 161.9L706.4 145.9M885.6 122.1L885.6 138.9M890.4 122.1L890.4 138.9M885.6 163.8L885.6 146.9M890.4 163.8L890.4 146.9M900.6 123.5L900.6 139.5M905.4 123.5L905.4 139.5M900.6 163.5L900.6 147.5M905.4 163.5L905.4 147.5M915.6 124.1L915.6 140.1M920.4 124.1L920.4 140.1M915.6 164.1L915.6 148.1M920.4 164.1L920.4 148.1M930.6 124.7L930.6 140.7M935.4 124.7L935.4 140.7M930.6 164.7L930.6 148.7M935.4 164.7L935.4 148.7M945.6 125.4L945.6 141.4M950.4 125.4L950.4 141.4M945.6 165.4L945.6 149.4M950.4 165.4L950.4 149.4M960.6 126.1L960.6 142.1M965.4 126.1L965.4 142.1M960.6 166.1L960.6 150.1M965.4 166.1L965.4 150.1M975.6 126.9L975.6 142.9M980.4 126.9L980.4 142.9M975.6 166.9L975.6 150.9M980.4 166.9L980.4 150.9M990.6 127.6L990.6 143.6M995.4 127.6L995.4 143.6M990.6 167.6L990.6 151.6M995.4 167.6L995.4 151.6M1005.6 128.4L1005.6 144.4M1010.4 128.4L1010.4 144.4M1005.6 168.4L1005.6 152.4M1010.4 168.4L1010.4 152.4M1020.6 129.3L1020.6 145.3M1025.4 129.3L1025.4 145.3M1020.6 169.3L1020.6 153.3M1025.4 169.3L1025.4 153.3M1035.6 130.1L1035.6 146.1M1040.4 130.1L1040.4 146.1M1035.6 170.1L1035.6 154.1M1040.4 170.1L1040.4 154.1M1050.6 130.9L1050.6 146.9M1055.4 130.9L1055.4 146.9M1050.6 170.9L1050.6 154.9M1055.4 170.9L1055.4 154.9M1065.6 131.7L1065.6 147.7M1070.4 131.7L1070.4 147.7M1065.6 171.7L1065.6 155.7M1070.4 171.7L1070.4 155.7M1223.6 136.9L1223.6 154.2M1228.4 136.9L1228.4 154.2M1223.6 179.5L1223.6 162.2M1228.4 179.5L1228.4 162.2M1238.6 138.5L1238.6 154.5M1243.4 138.5L1243.4 154.5M1238.6 178.5L1238.6 162.5M1243.4 178.5L1243.4 162.5M1253.6 138.7L1253.6 154.7M1258.4 138.7L1258.4 154.7M1253.6 178.7L1253.6 162.7M1258.4 178.7L1258.4 162.7M1268.6 138.9L1268.6 154.9M1273.4 138.9L1273.4 154.9M1268.6 178.9L1268.6 162.9M1273.4 178.9L1273.4 162.9M1283.6 139.0L1283.6 155.0M1288.4 139.0L1288.4 155.0M1283.6 179.0L1283.6 163.0M1288.4 179.0L1288.4 163.0M1298.6 139.0L1298.6 155.0M1303.4 139.0L1303.4 155.0M1298.6 179.0L1298.6 163.0M1303.4 179.0L1303.4 163.0M1313.6 138.9L1313.6 154.9M1318.4 138.9L1318.4 154.9M1313.6 178.9L1313.6 162.9M1318.4 178.9L1318.4 162.9M1328.6 138.8L1328.6 154.8M1333.4 138.8L1333.4 154.8M1328.6 178.8L1328.6 162.8M1333.4 178.8L1333.4 162.8M1343.6 138.6L1343.6 154.6M1348.4 138.6L1348.4 154.6M1343.6 178.6L1343.6 162.6M1348.4 178.6L1348.4 162.6M1358.6 138.3L1358.6 154.3M1363.4 138.3L1363.4 154.3M1358.6 178.3L1358.6 162.3M1363.4 178.3L1363.4 162.3M1373.6 138.0L1373.6 154.0M1378.4 138.0L1378.4 154.0M1373.6 178.0L1373.6 162.0M1378.4 178.0L1378.4 162.0M1388.6 137.5L1388.6 153.5M1393.4 137.5L1393.4 153.5M1388.6 177.5L1388.6 161.5M1393.4 177.5L1393.4 161.5M1403.6 137.1L1403.6 153.1M1408.4 137.1L1408.4 153.1M1403.6 177.1L1403.6 161.1M1408.4 177.1L1408.4 161.1M1418.6 136.5L1418.6 152.5M1423.4 136.5L1423.4 152.5M1418.6 176.5L1418.6 160.5M1423.4 176.5L1423.4 160.5M1433.6 135.9L1433.6 151.9M1438.4 135.9L1438.4 151.9M1433.6 175.9L1433.6 159.9M1438.4 175.9L1438.4 159.9" stroke="#a7c6ed" stroke-opacity=".32" stroke-width="1.6" fill="none"/><path d="M258.6 136.5L258.6 155.0M263.4 136.5L263.4 155.0M258.6 181.5L258.6 163.0M263.4 181.5L263.4 163.0M271.6 135.1L271.6 155.0M276.4 135.1L276.4 155.0M271.6 182.9L271.6 163.0M276.4 182.9L276.4 163.0M284.6 134.3L284.6 154.9M289.4 134.3L289.4 154.9M284.6 183.5L284.6 162.9M289.4 183.5L289.4 162.9M297.6 133.8L297.6 154.7M302.4 133.8L302.4 154.7M297.6 183.6L297.6 162.7M302.4 183.6L302.4 162.7M310.6 133.5L310.6 154.5M315.4 133.5L315.4 154.5M310.6 183.5L310.6 162.5M315.4 183.5L315.4 162.5M323.6 133.3L323.6 154.3M328.4 133.3L328.4 154.3M323.6 183.3L323.6 162.3M328.4 183.3L328.4 162.3M336.6 133.0L336.6 154.0M341.4 133.0L341.4 154.0M336.6 183.0L336.6 162.0M341.4 183.0L341.4 162.0M349.6 132.6L349.6 153.6M354.4 132.6L354.4 153.6M349.6 182.6L349.6 161.6M354.4 182.6L354.4 161.6M362.6 132.4L362.6 153.2M367.4 132.4L367.4 153.2M362.6 182.0L362.6 161.2M367.4 182.0L367.4 161.2M375.6 132.4L375.6 152.8M380.4 132.4L380.4 152.8M375.6 181.2L375.6 160.8M380.4 181.2L380.4 160.8M388.6 132.8L388.6 152.3M393.4 132.8L393.4 152.3M388.6 179.7L388.6 160.3M393.4 179.7L393.4 160.3M716.6 119.6L716.6 137.6M721.4 119.6L721.4 137.6M716.6 163.6L716.6 145.6M721.4 163.6L721.4 145.6M729.6 117.8L729.6 137.3M734.4 117.8L734.4 137.3M729.6 164.8L729.6 145.3M734.4 164.8L734.4 145.3M742.6 116.8L742.6 137.2M747.4 116.8L747.4 137.2M742.6 165.5L742.6 145.2M747.4 165.5L747.4 145.2M755.6 116.3L755.6 137.1M760.4 116.3L760.4 137.1M755.6 165.8L755.6 145.1M760.4 165.8L760.4 145.1M768.6 116.1L768.6 137.0M773.4 116.1L773.4 137.0M768.6 166.0L768.6 145.0M773.4 166.0L773.4 145.0M781.6 116.0L781.6 137.0M786.4 116.0L786.4 137.0M781.6 166.0L781.6 145.0M786.4 166.0L786.4 145.0M794.6 116.1L794.6 137.1M799.4 116.1L799.4 137.1M794.6 166.1L794.6 145.1M799.4 166.1L799.4 145.1M807.6 116.2L807.6 137.2M812.4 116.2L812.4 137.2M807.6 166.2L807.6 145.2M812.4 166.2L812.4 145.2M820.6 116.4L820.6 137.3M825.4 116.4L825.4 137.3M820.6 166.3L820.6 145.3M825.4 166.3L825.4 145.3M833.6 116.7L833.6 137.6M838.4 116.7L838.4 137.6M833.6 166.4L833.6 145.6M838.4 166.4L838.4 145.6M846.6 117.2L846.6 137.8M851.4 117.2L851.4 137.8M846.6 166.4L846.6 145.8M851.4 166.4L851.4 145.8M859.6 118.2L859.6 138.2M864.4 118.2L864.4 138.2M859.6 166.1L859.6 146.2M864.4 166.1L864.4 146.2M872.6 119.7L872.6 138.5M877.4 119.7L877.4 138.5M872.6 165.3L872.6 146.5M877.4 165.3L877.4 146.5M1080.6 129.7L1080.6 148.5M1085.4 129.7L1085.4 148.5M1080.6 175.3L1080.6 156.5M1085.4 175.3L1085.4 156.5M1093.6 129.1L1093.6 149.2M1098.4 129.1L1098.4 149.2M1093.6 177.2L1093.6 157.2M1098.4 177.2L1098.4 157.2M1106.6 129.1L1106.6 149.8M1111.4 129.1L1111.4 149.8M1106.6 178.5L1106.6 157.8M1111.4 178.5L1111.4 157.8M1119.6 129.5L1119.6 150.4M1124.4 129.5L1124.4 150.4M1119.6 179.4L1119.6 158.4M1124.4 179.4L1124.4 158.4M1132.6 130.1L1132.6 151.0M1137.4 130.1L1137.4 151.0M1132.6 180.0L1132.6 159.0M1137.4 180.0L1137.4 159.0M1145.6 130.6L1145.6 151.6M1150.4 130.6L1150.4 151.6M1145.6 180.6L1145.6 159.6M1150.4 180.6L1150.4 159.6M1158.6 131.2L1158.6 152.2M1163.4 131.2L1163.4 152.2M1158.6 181.2L1158.6 160.2M1163.4 181.2L1163.4 160.2M1171.6 131.7L1171.6 152.7M1176.4 131.7L1176.4 152.7M1171.6 181.6L1171.6 160.7M1176.4 181.6L1176.4 160.7M1184.6 132.3L1184.6 153.1M1189.4 132.3L1189.4 153.1M1184.6 181.9L1184.6 161.1M1189.4 181.9L1189.4 161.1M1197.6 133.2L1197.6 153.5M1202.4 133.2L1202.4 153.5M1197.6 181.8L1197.6 161.5M1202.4 181.8L1202.4 161.5M1210.6 134.6L1210.6 153.9M1215.4 134.6L1215.4 153.9M1210.6 181.1L1210.6 161.9M1215.4 181.1L1215.4 161.9" stroke="#c5e2a2" stroke-opacity=".7" stroke-width="2" fill="none"/><g fill="#a7c6ed" fill-opacity=".5"><circle cx="6" cy="123.3" r="6.4"/><circle cx="6" cy="177.3" r="6.4"/><circle cx="21" cy="124.1" r="6.4"/><circle cx="21" cy="178.1" r="6.4"/><circle cx="36" cy="124.9" r="6.4"/><circle cx="36" cy="178.9" r="6.4"/><circle cx="51" cy="125.7" r="6.4"/><circle cx="51" cy="179.7" r="6.4"/><circle cx="66" cy="126.5" r="6.4"/><circle cx="66" cy="180.5" r="6.4"/><circle cx="81" cy="127.2" r="6.4"/><circle cx="81" cy="181.2" r="6.4"/><circle cx="96" cy="127.9" r="6.4"/><circle cx="96" cy="181.9" r="6.4"/><circle cx="111" cy="128.6" r="6.4"/><circle cx="111" cy="182.6" r="6.4"/><circle cx="126" cy="129.2" r="6.4"/><circle cx="126" cy="183.2" r="6.4"/><circle cx="141" cy="129.8" r="6.4"/><circle cx="141" cy="183.8" r="6.4"/><circle cx="156" cy="130.3" r="6.4"/><circle cx="156" cy="184.3" r="6.4"/><circle cx="171" cy="130.7" r="6.4"/><circle cx="171" cy="184.7" r="6.4"/><circle cx="186" cy="131.1" r="6.4"/><circle cx="186" cy="185.1" r="6.4"/><circle cx="201" cy="131.4" r="6.4"/><circle cx="201" cy="185.4" r="6.4"/><circle cx="216" cy="131.7" r="6.4"/><circle cx="216" cy="185.7" r="6.4"/><circle cx="231" cy="131.9" r="6.4"/><circle cx="231" cy="185.9" r="6.4"/><circle cx="246" cy="132.0" r="6.4"/><circle cx="246" cy="186.0" r="6.4"/><circle cx="404" cy="127.1" r="6.8"/><circle cx="404" cy="184.4" r="6.8"/><circle cx="419" cy="128.1" r="6.4"/><circle cx="419" cy="182.1" r="6.4"/><circle cx="434" cy="127.4" r="6.4"/><circle cx="434" cy="181.4" r="6.4"/><circle cx="449" cy="126.7" r="6.4"/><circle cx="449" cy="180.7" r="6.4"/><circle cx="464" cy="125.9" r="6.4"/><circle cx="464" cy="179.9" r="6.4"/><circle cx="479" cy="125.1" r="6.4"/><circle cx="479" cy="179.1" r="6.4"/><circle cx="494" cy="124.3" r="6.4"/><circle cx="494" cy="178.3" r="6.4"/><circle cx="509" cy="123.5" r="6.4"/><circle cx="509" cy="177.5" r="6.4"/><circle cx="524" cy="122.7" r="6.4"/><circle cx="524" cy="176.7" r="6.4"/><circle cx="539" cy="121.9" r="6.4"/><circle cx="539" cy="175.9" r="6.4"/><circle cx="554" cy="121.1" r="6.4"/><circle cx="554" cy="175.1" r="6.4"/><circle cx="569" cy="120.3" r="6.4"/><circle cx="569" cy="174.3" r="6.4"/><circle cx="584" cy="119.5" r="6.4"/><circle cx="584" cy="173.5" r="6.4"/><circle cx="599" cy="118.8" r="6.4"/><circle cx="599" cy="172.8" r="6.4"/><circle cx="614" cy="118.1" r="6.4"/><circle cx="614" cy="172.1" r="6.4"/><circle cx="629" cy="117.4" r="6.4"/><circle cx="629" cy="171.4" r="6.4"/><circle cx="644" cy="116.8" r="6.4"/><circle cx="644" cy="170.8" r="6.4"/><circle cx="659" cy="116.2" r="6.4"/><circle cx="659" cy="170.2" r="6.4"/><circle cx="674" cy="115.7" r="6.4"/><circle cx="674" cy="169.7" r="6.4"/><circle cx="689" cy="115.3" r="6.4"/><circle cx="689" cy="169.3" r="6.4"/><circle cx="704" cy="114.9" r="6.4"/><circle cx="704" cy="168.9" r="6.4"/><circle cx="888" cy="115.1" r="6.6"/><circle cx="888" cy="170.8" r="6.6"/><circle cx="903" cy="116.5" r="6.4"/><circle cx="903" cy="170.5" r="6.4"/><circle cx="918" cy="117.1" r="6.4"/><circle cx="918" cy="171.1" r="6.4"/><circle cx="933" cy="117.7" r="6.4"/><circle cx="933" cy="171.7" r="6.4"/><circle cx="948" cy="118.4" r="6.4"/><circle cx="948" cy="172.4" r="6.4"/><circle cx="963" cy="119.1" r="6.4"/><circle cx="963" cy="173.1" r="6.4"/><circle cx="978" cy="119.9" r="6.4"/><circle cx="978" cy="173.9" r="6.4"/><circle cx="993" cy="120.6" r="6.4"/><circle cx="993" cy="174.6" r="6.4"/><circle cx="1008" cy="121.4" r="6.4"/><circle cx="1008" cy="175.4" r="6.4"/><circle cx="1023" cy="122.3" r="6.4"/><circle cx="1023" cy="176.3" r="6.4"/><circle cx="1038" cy="123.1" r="6.4"/><circle cx="1038" cy="177.1" r="6.4"/><circle cx="1053" cy="123.9" r="6.4"/><circle cx="1053" cy="177.9" r="6.4"/><circle cx="1068" cy="124.7" r="6.4"/><circle cx="1068" cy="178.7" r="6.4"/><circle cx="1226" cy="129.9" r="6.7"/><circle cx="1226" cy="186.5" r="6.7"/><circle cx="1241" cy="131.5" r="6.4"/><circle cx="1241" cy="185.5" r="6.4"/><circle cx="1256" cy="131.7" r="6.4"/><circle cx="1256" cy="185.7" r="6.4"/><circle cx="1271" cy="131.9" r="6.4"/><circle cx="1271" cy="185.9" r="6.4"/><circle cx="1286" cy="132.0" r="6.4"/><circle cx="1286" cy="186.0" r="6.4"/><circle cx="1301" cy="132.0" r="6.4"/><circle cx="1301" cy="186.0" r="6.4"/><circle cx="1316" cy="131.9" r="6.4"/><circle cx="1316" cy="185.9" r="6.4"/><circle cx="1331" cy="131.8" r="6.4"/><circle cx="1331" cy="185.8" r="6.4"/><circle cx="1346" cy="131.6" r="6.4"/><circle cx="1346" cy="185.6" r="6.4"/><circle cx="1361" cy="131.3" r="6.4"/><circle cx="1361" cy="185.3" r="6.4"/><circle cx="1376" cy="131.0" r="6.4"/><circle cx="1376" cy="185.0" r="6.4"/><circle cx="1391" cy="130.5" r="6.4"/><circle cx="1391" cy="184.5" r="6.4"/><circle cx="1406" cy="130.1" r="6.4"/><circle cx="1406" cy="184.1" r="6.4"/><circle cx="1421" cy="129.5" r="6.4"/><circle cx="1421" cy="183.5" r="6.4"/><circle cx="1436" cy="128.9" r="6.4"/><circle cx="1436" cy="182.9" r="6.4"/></g><g fill="#8cc646"><circle cx="261" cy="129.5" r="7.0"/><circle cx="261" cy="188.5" r="7.0"/><circle cx="274" cy="128.1" r="7.3"/><circle cx="274" cy="189.9" r="7.3"/><circle cx="287" cy="127.3" r="7.5"/><circle cx="287" cy="190.5" r="7.5"/><circle cx="300" cy="126.8" r="7.6"/><circle cx="300" cy="190.6" r="7.6"/><circle cx="313" cy="126.5" r="7.6"/><circle cx="313" cy="190.5" r="7.6"/><circle cx="326" cy="126.3" r="7.6"/><circle cx="326" cy="190.3" r="7.6"/><circle cx="339" cy="126.0" r="7.6"/><circle cx="339" cy="190.0" r="7.6"/><circle cx="352" cy="125.6" r="7.6"/><circle cx="352" cy="189.6" r="7.6"/><circle cx="365" cy="125.4" r="7.6"/><circle cx="365" cy="189.0" r="7.6"/><circle cx="378" cy="125.4" r="7.5"/><circle cx="378" cy="188.2" r="7.5"/><circle cx="391" cy="125.8" r="7.2"/><circle cx="391" cy="186.7" r="7.2"/><circle cx="719" cy="112.6" r="6.9"/><circle cx="719" cy="170.6" r="6.9"/><circle cx="732" cy="110.8" r="7.2"/><circle cx="732" cy="171.8" r="7.2"/><circle cx="745" cy="109.8" r="7.4"/><circle cx="745" cy="172.5" r="7.4"/><circle cx="758" cy="109.3" r="7.5"/><circle cx="758" cy="172.8" r="7.5"/><circle cx="771" cy="109.1" r="7.6"/><circle cx="771" cy="173.0" r="7.6"/><circle cx="784" cy="109.0" r="7.6"/><circle cx="784" cy="173.0" r="7.6"/><circle cx="797" cy="109.1" r="7.6"/><circle cx="797" cy="173.1" r="7.6"/><circle cx="810" cy="109.2" r="7.6"/><circle cx="810" cy="173.2" r="7.6"/><circle cx="823" cy="109.4" r="7.6"/><circle cx="823" cy="173.3" r="7.6"/><circle cx="836" cy="109.7" r="7.6"/><circle cx="836" cy="173.4" r="7.6"/><circle cx="849" cy="110.2" r="7.5"/><circle cx="849" cy="173.4" r="7.5"/><circle cx="862" cy="111.2" r="7.4"/><circle cx="862" cy="173.1" r="7.4"/><circle cx="875" cy="112.7" r="7.1"/><circle cx="875" cy="172.3" r="7.1"/><circle cx="1083" cy="122.7" r="7.1"/><circle cx="1083" cy="182.3" r="7.1"/><circle cx="1096" cy="122.1" r="7.4"/><circle cx="1096" cy="184.2" r="7.4"/><circle cx="1109" cy="122.1" r="7.5"/><circle cx="1109" cy="185.5" r="7.5"/><circle cx="1122" cy="122.5" r="7.6"/><circle cx="1122" cy="186.4" r="7.6"/><circle cx="1135" cy="123.1" r="7.6"/><circle cx="1135" cy="187.0" r="7.6"/><circle cx="1148" cy="123.6" r="7.6"/><circle cx="1148" cy="187.6" r="7.6"/><circle cx="1161" cy="124.2" r="7.6"/><circle cx="1161" cy="188.2" r="7.6"/><circle cx="1174" cy="124.7" r="7.6"/><circle cx="1174" cy="188.6" r="7.6"/><circle cx="1187" cy="125.3" r="7.6"/><circle cx="1187" cy="188.9" r="7.6"/><circle cx="1200" cy="126.2" r="7.4"/><circle cx="1200" cy="188.8" r="7.4"/><circle cx="1213" cy="127.6" r="7.2"/><circle cx="1213" cy="188.1" r="7.2"/></g><g class="motif-pdc motif-pdc-0" style="--t:330px"><g transform="translate(330 216.2)"><line x1="0" y1="-30" x2="0" y2="6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="0" cy="-36" r="7.5" fill="#1b365d" stroke="#fff" stroke-width="2.2"/><circle cx="0" cy="12" r="6.5" fill="#8cc646"/></g></g><circle class="motif-pulse motif-pulse-0" cx="330" cy="228.2" r="10" fill="none" stroke="#8cc646" stroke-width="2"/><g class="motif-pdc motif-pdc-1" style="--t:800px"><g transform="translate(800 199.1)"><line x1="0" y1="-30" x2="0" y2="6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="0" cy="-36" r="7.5" fill="#1b365d" stroke="#fff" stroke-width="2.2"/><circle cx="0" cy="12" r="6.5" fill="#8cc646"/></g></g><circle class="motif-pulse motif-pulse-1" cx="800" cy="211.1" r="10" fill="none" stroke="#8cc646" stroke-width="2"/><g class="motif-pdc motif-pdc-2" style="--t:1150px"><g transform="translate(1150 213.7)"><line x1="0" y1="-30" x2="0" y2="6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="0" cy="-36" r="7.5" fill="#1b365d" stroke="#fff" stroke-width="2.2"/><circle cx="0" cy="12" r="6.5" fill="#8cc646"/></g></g><circle class="motif-pulse motif-pulse-2" cx="1150" cy="225.7" r="10" fill="none" stroke="#8cc646" stroke-width="2"/><g class="mb-lab" font-family="Roboto Mono, monospace" font-size="14" letter-spacing="1.6" fill="#d7e5f7"><text x="234" y="96" text-anchor="end">LIPID RAFT</text><text x="820" y="259" text-anchor="start">PAYLOAD RELEASED INSIDE THE CELL</text><text x="1416" y="34" text-anchor="end">OUTSIDE THE CANCER CELL</text></g><path class="mb-lab" d="M240 92L290 124" stroke="#d7e5f7" stroke-opacity=".6" stroke-width="1.2"/></svg>
+    <button class="motif-toggle" type="button" data-motif-toggle aria-pressed="false">Pause animation</button>
+    <figcaption class="sr-only">Drawing: phospholipid drug conjugates dock in lipid rafts on a cancer cell membrane, flip through it and release their payload inside the cell.</figcaption>
+  </figure>
+  <ul class="wrap proof">
+    <li class="reveal"><b>Primary endpoint met</b><span>Pivotal Phase 2b CLOVER-WaM trial in relapsed or refractory Waldenstr&ouml;m macroglobulinemia<sup class="fn"><a href="#fn-1" aria-label="Source 1">1</a></sup></span></li>
+    <li class="reveal" style="--d:.06s"><b>Breakthrough Therapy</b><span>FDA designation in relapsed or refractory WM, announced June 2025, with Fast Track; EMA PRIME designation<sup class="fn"><a href="#fn-5" aria-label="Source 5">5</a></sup><sup class="fn"><a href="#fn-1" aria-label="Source 1">1</a></sup></span></li>
+    <li class="reveal" style="--d:.12s"><b>1H 2027</b><span>Planned New Drug Application to the FDA seeking accelerated approval<sup class="fn"><a href="#fn-2" id="fr-2" aria-label="Source 2">2</a></sup></span></li>
+  </ul>
+</section>
+
+<section id="platform" class="sec-white split-band">
+  <figure class="half photo">
+    <img src="img/pdc-molecule.jpg" width="1140" height="800" alt="Ball-and-stick model of a phospholipid ether molecule" loading="lazy">
+    <figcaption>Molecular model &middot; cellectar.com</figcaption>
+  </figure>
+  <div class="half text">
+    <div class="half-in">
+      <p class="eyebrow reveal">The PDC platform</p>
+      <h2 class="reveal" style="--d:.05s">One delivery platform for a broad array of cancer payloads</h2>
+      <p class="reveal" style="--d:.1s">Lipid rafts are specialized microdomains of the cell membrane that cancer cells use for signaling, survival, invasion and drug resistance. They are highly prevalent on tumor cells, uniformly present across tumor types, and stabilize for about 10 days in tumor cells compared with milliseconds in healthy tissue.<sup class="fn"><a href="#fn-1" aria-label="Source 1">1</a></sup></p>
+      <ol class="steps reveal" style="--d:.14s">
+        <li><i>01</i><b>Target.</b> A tumor-targeting phospholipid ether binds lipid rafts on the cancer cell membrane.</li>
+        <li><i>02</i><b>Enter.</b> Transmembrane flipping of the lipid raft carries the conjugate into the cell.</li>
+        <li><i>03</i><b>Deliver.</b> The payload is released inside the cell: radioisotopes, small-molecule cytotoxins or biologics.<sup class="fn"><a href="#fn-1" aria-label="Source 1">1</a></sup><sup class="fn"><a href="#fn-6" aria-label="Source 6">6</a></sup></li>
+      </ol>
+      <p class="fine reveal" style="--d:.18s">The platform is capable of conjugating any radioisotope. CLR 125 is structurally identical to iopofosine I 131 with an iodine-125 isotope in place of iodine-131.<sup class="fn"><a href="#fn-1" aria-label="Source 1">1</a></sup></p>
+    </div>
+  </div>
+</section>
+
+<section id="clover" class="clover" data-breath>
+  <div class="wrap clover-in">
+    <p class="eyebrow reveal">Phase 2b CLOVER-WaM &middot; pivotal trial</p>
+    <p class="giant reveal" style="--d:.05s">61.8%</p>
+    <h2 class="reveal" style="--d:.1s">major response rate in relapsed or refractory Waldenstr&ouml;m macroglobulinemia</h2>
+    <p class="clover-note reveal" style="--d:.14s">Evaluable efficacy population (n=55), data cut December 2025. The primary endpoint was a 20% major response rate, and the trial achieved statistical significance. The 65 patients treated had a median of four prior lines of therapy.<sup class="fn"><a href="#fn-1" aria-label="Source 1">1</a></sup></p>
+    <p class="trio reveal" style="--d:.18s">Overall response rate <b>83.6%</b>. Median duration of response <b>17.8&nbsp;months</b>. Treatment: <b>four infusions</b> of about 20 minutes each.<sup class="fn"><a href="#fn-1" aria-label="Source 1">1</a></sup></p>
+    <p class="clover-note reveal" style="--d:.2s">Updated 12-month follow-up data and the Phase 3 trial design are scheduled for three posters at the American Society of Hematology Annual Meeting, December 12 to 14, 2026.<sup class="fn"><a href="#fn-3" id="fr-3" aria-label="Source 3">3</a></sup></p>
+  </div>
+</section>
+
+<section id="approval" class="split-band approval">
+  <div class="half field">
+    <div class="half-in">
+      <p class="eyebrow reveal">Waldenstr&ouml;m macroglobulinemia</p>
+      <p class="big reveal" style="--d:.05s">~26,000</p>
+      <p class="reveal" style="--d:.1s">U.S. prevalent patients, based on claims data, in a market concentrated in specialist care centers<sup class="fn"><a href="#fn-1" aria-label="Source 1">1</a></sup></p>
+      <dl class="lines reveal" style="--d:.14s">
+        <div><dt>~11,500</dt><dd>U.S. patients in second line</dd></div>
+        <div><dt>~4,700</dt><dd>U.S. patients in third line or later</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="half text">
+    <div class="half-in">
+      <p class="eyebrow reveal">Path to approval</p>
+      <h2 class="reveal" style="--d:.05s">Two registration milestones planned for 2027</h2>
+      <ol class="path reveal" style="--d:.1s">
+        <li><i>1Q 2027</i><p>First patient dosing planned in the global Phase 3 confirmatory trial, with site activation underway. About 200 patients previously treated with a BTK inhibitor are randomized 1:1 to iopofosine I 131 or rituximab, cyclophosphamide and dexamethasone, with progression-free survival as the primary endpoint.<sup class="fn"><a href="#fn-2" aria-label="Source 2">2</a></sup><sup class="fn"><a href="#fn-3" aria-label="Source 3">3</a></sup><sup class="fn"><a href="#fn-1" aria-label="Source 1">1</a></sup></p></li>
+        <li><i>1H 2027</i><p>Planned New Drug Application seeking FDA accelerated approval, using the Phase 2b data and the ongoing Phase 3 trial.<sup class="fn"><a href="#fn-2" aria-label="Source 2">2</a></sup><sup class="fn"><a href="#fn-1" aria-label="Source 1">1</a></sup></p></li>
+        <li><i>Ongoing</i><p>A Phase 1b dosimetry trial across WM treatment lines, requested by the FDA, is expected to provide data from 20 to 30 newly diagnosed and relapsed patients.<sup class="fn"><a href="#fn-2" aria-label="Source 2">2</a></sup></p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="pipeline" class="sec-tint">
+  <div class="wrap">
+    <div class="intro">
+      <p class="eyebrow reveal">Pipeline</p>
+      <h2 class="reveal" style="--d:.05s">Beta, Auger and alpha emitters on one platform</h2>
+    </div>
+    <div class="pipe reveal" data-viz style="--d:.1s" aria-label="Cellectar pipeline by program, indication and development stage">
+      <div class="pipe-scale" aria-hidden="true"><span>Program &middot; indication</span><div class="stages"><span>Preclinical</span><span>Phase 1</span><span>Phase 2</span><span>Phase 3</span></div></div>
+      <div class="pipe-row">
+        <div class="pipe-name"><b>Iopofosine I 131</b><span>Iodine-131 &middot; beta emitter</span></div>
+        <div class="pipe-ind">Waldenstr&ouml;m macroglobulinemia</div>
+        <div class="pipe-track"><span class="bar" style="--to:3"></span><span class="bar next" style="--from:3;--to:4"></span></div>
+        <p class="pipe-note">Pivotal Phase 2b met its primary endpoint; Phase 3 confirmatory trial preparing for first patient dosing in 1Q 2027.<sup class="fn"><a href="#fn-2" aria-label="Source 2">2</a></sup></p>
+      </div>
+      <div class="pipe-row">
+        <div class="pipe-name"><b>Iopofosine I 131</b><span>Iodine-131 &middot; beta emitter</span></div>
+        <div class="pipe-ind">Multiple myeloma, CNS lymphoma</div>
+        <div class="pipe-track"><span class="bar" style="--to:3"></span></div>
+        <p class="pipe-note">Tested in Phase 2b trials. In a separate case study, a heavily pretreated DLBCL patient has maintained a complete response for more than eight years after a single dose.<sup class="fn"><a href="#fn-4" id="fr-4" aria-label="Source 4">4</a></sup></p>
+      </div>
+      <div class="pipe-row">
+        <div class="pipe-name"><b>Iopofosine I 131</b><span>Iodine-131 &middot; beta emitter</span></div>
+        <div class="pipe-ind">Pediatric high-grade glioma</div>
+        <div class="pipe-track"><span class="bar" style="--to:2"></span></div>
+        <p class="pipe-note">Tested in the CLOVER-2 Phase 1b study.<sup class="fn"><a href="#fn-4" aria-label="Source 4">4</a></sup></p>
+      </div>
+      <div class="pipe-row">
+        <div class="pipe-name"><b>CLR 125</b><span>Iodine-125 &middot; Auger emitter</span></div>
+        <div class="pipe-ind">Triple-negative breast cancer</div>
+        <div class="pipe-track"><span class="bar" style="--to:2"></span></div>
+        <p class="pipe-note">Phase 1b dose-finding trial enrolling; initial dosimetry and safety data expected in 4Q 2026.<sup class="fn"><a href="#fn-2" aria-label="Source 2">2</a></sup></p>
+      </div>
+      <div class="pipe-row">
+        <div class="pipe-name"><b>CLR 225</b><span>Actinium-225 &middot; alpha emitter</span></div>
+        <div class="pipe-ind">Pancreatic cancer</div>
+        <div class="pipe-track"><span class="bar" style="--to:1"></span></div>
+        <p class="pipe-note">IND package completed; Phase 1 ready.<sup class="fn"><a href="#fn-1" aria-label="Source 1">1</a></sup></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="team" class="sec-white">
+  <div class="wrap">
+    <div class="intro">
+      <p class="eyebrow reveal">Leadership</p>
+      <h2 class="reveal" style="--d:.05s">More than 95 years of combined leadership experience<sup class="fn"><a href="#fn-1" aria-label="Source 1">1</a></sup></h2>
+    </div>
+    <ul class="people">
+      <li class="person reveal"><img src="img/caruso.jpg" width="520" height="661" alt="James Caruso" loading="lazy"><div><h3>James Caruso</h3><p class="role">President, CEO and Director</p><p>Appointed President and CEO in June 2015; a life sciences executive with 37 years across multinational and specialty pharmaceutical companies.<sup class="fn"><a href="#fn-6" aria-label="Source 6">6</a></sup></p></div></li>
+      <li class="person reveal" style="--d:.06s"><img src="img/longcor.jpg" width="520" height="661" alt="Jarrod Longcor" loading="lazy"><div><h3>Jarrod Longcor</h3><p class="role">Chief Operating Officer</p><p>More than 20 years of pharmaceutical and biotech experience; previously Chief Business Officer of Avillion LLP.<sup class="fn"><a href="#fn-6" aria-label="Source 6">6</a></sup></p></div></li>
+      <li class="person reveal" style="--d:.12s"><img src="img/kolean.jpg" width="520" height="661" alt="Chad Kolean" loading="lazy"><div><h3>Chad Kolean</h3><p class="role">Chief Financial Officer</p><p>Former CFO of Vivex Biologics and of Titan Spine, a spinal implant company sold to Medtronic.<sup class="fn"><a href="#fn-6" aria-label="Source 6">6</a></sup></p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section id="investors" class="sec-dark investors">
+  <div class="wrap">
+    <div class="intro">
+      <p class="eyebrow reveal">Investor information</p>
+      <h2 class="reveal" style="--d:.05s">Capital and company facts</h2>
+    </div>
+    <ul class="figs">
+      <li class="reveal"><b>$24.6M</b><span>cash and cash equivalents, Sep 30, 2026<sup class="fn"><a href="#fn-5" id="fr-5" aria-label="Source 5">5</a></sup></span></li>
+      <li class="reveal" style="--d:.06s"><b>$31.7M</b><span>approximate net proceeds from the May 2026 offering<sup class="fn"><a href="#fn-2" aria-label="Source 2">2</a></sup></span></li>
+      <li class="reveal" style="--d:.12s"><b>10.04M</b><span>shares of common stock outstanding, Nov 6, 2026<sup class="fn"><a href="#fn-5" aria-label="Source 5">5</a></sup></span></li>
+    </ul>
+    <div class="inv-grid">
+      <div class="actions reveal">
+        <h3>Go deeper</h3>
+        <a class="act" href="https://d1io3yog0oux5.cloudfront.net/_163990776d7242a199dad853cbe5f3b4/cellectar/db/439/5741/pdf/CorpDeck_10.28.26.pdf?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=cellectar-ir-2026-11&amp;utm_content=investors" target="_blank" rel="noopener"><b>View Investor Presentation</b><span>Corporate presentation, October 2026 (PDF)</span></a>
+        <a class="act" href="https://www.cellectar.com/investors/financial-info/financial-results?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=cellectar-ir-2026-11&amp;utm_content=investors" target="_blank" rel="noopener"><b>Explore Quarterly Results</b><span>Releases, webcasts and financial statements</span></a>
+        <a class="act" href="https://www.cellectar.com/investors/news-events/email-alerts?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=cellectar-ir-2026-11&amp;utm_content=investors" target="_blank" rel="noopener"><b>Sign up for investor alerts</b><span>Cellectar's own email alert service</span></a>
+        <a class="act" href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001279704&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener"><b>SEC filings</b><span>Every Cellectar filing on EDGAR</span></a>
+      </div>
+      <div class="news reveal" style="--d:.08s">
+        <h3>Latest news</h3>
+        <ol>
+          <li><time datetime="2026-11-10">Nov 10, 2026</time><a href="https://www.cellectar.com/investors/news-events/press-releases/detail/402/cellectar-biosciences-reports-third-quarter-2026-financial-results-and-provides-corporate-updates?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=cellectar-ir-2026-11&amp;utm_content=news" target="_blank" rel="noopener">Cellectar Biosciences Reports Third Quarter 2026 Financial Results and Provides Corporate Updates</a></li>
+          <li><time datetime="2026-11-04">Nov 4, 2026</time><a href="https://www.cellectar.com/investors/news-events/press-releases/detail/401/cellectar-biosciences-to-present-three-posters-highlighting-durable-clinical-activity-of-iopofosine-i-131-in-waldenstrm-macroglobulinemia-at-the-american-society-of-hematology-annual-meeting-and-exposition?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=cellectar-ir-2026-11&amp;utm_content=news" target="_blank" rel="noopener">Cellectar Biosciences to Present Three Posters Highlighting Durable Clinical Activity of Iopofosine I 131 in Waldenstr&ouml;m Macroglobulinemia at ASH</a></li>
+          <li><time datetime="2026-10-27">Oct 27, 2026</time><a href="https://www.cellectar.com/investors/news-events/press-releases/detail/399/cellectar-biosciences-reports-case-study-highlighting-complete-response-lasting-more-than-eight-years-in-heavily-pretreated-dlbcl-patient-treated-with-iopofosine-i-131?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=cellectar-ir-2026-11&amp;utm_content=news" target="_blank" rel="noopener">Cellectar Biosciences Reports Case Study Highlighting Complete Response Lasting More Than Eight Years in Heavily Pretreated DLBCL Patient</a></li>
+        </ol>
+        <p class="contact">Investor contact: <a href="mailto:investors@cellectar.com">investors@cellectar.com</a> &middot; Cellectar Biosciences, Inc., Florham Park, NJ</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+<div class="foot-top">
+  <img class="foot-logo" src="img/logo-white.svg" width="186" height="47" alt="Cellectar Biosciences">
+  <p class="footer-links"><a href="https://www.cellectar.com/investors?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=cellectar-ir-2026-11&amp;utm_content=footer" target="_blank" rel="noopener">Official investor relations</a><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001279704&amp;type=&amp;dateb=&amp;owner=include&amp;count=40" target="_blank" rel="noopener">SEC filings on EDGAR</a><a href="https://www.sec.gov/Archives/edgar/data/1279704/000110465926023167/clrb-20251231x10k.htm" target="_blank" rel="noopener">2025 Form 10-K</a><a href="https://www.sec.gov/Archives/edgar/data/1279704/000110465926124765/clrb-20260930x10q.htm" target="_blank" rel="noopener">Q3 2026 Form 10-Q</a><a href="https://www.cellectar.com/investors/news-events/email-alerts?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=cellectar-ir-2026-11&amp;utm_content=footer" target="_blank" rel="noopener">Email alerts</a></p>
+</div>
+<div class="sources-wrap">
+<p class="sources-h">Sources</p>
+<ol class="sources">
+  <li id="fn-1"><a href="https://d1io3yog0oux5.cloudfront.net/_163990776d7242a199dad853cbe5f3b4/cellectar/db/439/5741/pdf/CorpDeck_10.28.26.pdf?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=cellectar-ir-2026-11&amp;utm_content=sources" target="_blank" rel="noopener">Corporate presentation, October 2026</a> (company investor presentations page): platform mechanism, CLOVER-WaM results (data cut December 2025), U.S. Waldenstr&ouml;m macroglobulinemia patient estimates, Phase 3 design, pipeline and leadership</li>
+  <li id="fn-2"><a href="https://www.sec.gov/Archives/edgar/data/1279704/000110465926124790/tm2629430d1_ex99-1.htm" target="_blank" rel="noopener">Form 8-K, Nov 10, 2026, Exhibit 99.1</a>: Cellectar Biosciences Reports Third Quarter 2026 Financial Results and Provides Corporate Updates</li>
+  <li id="fn-3"><a href="https://www.cellectar.com/investors/news-events/press-releases/detail/401/cellectar-biosciences-to-present-three-posters-highlighting-durable-clinical-activity-of-iopofosine-i-131-in-waldenstrm-macroglobulinemia-at-the-american-society-of-hematology-annual-meeting-and-exposition?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=cellectar-ir-2026-11&amp;utm_content=sources" target="_blank" rel="noopener">Company press release, Nov 4, 2026</a>: three posters at the American Society of Hematology Annual Meeting</li>
+  <li id="fn-4"><a href="https://www.cellectar.com/investors/news-events/press-releases/detail/399/cellectar-biosciences-reports-case-study-highlighting-complete-response-lasting-more-than-eight-years-in-heavily-pretreated-dlbcl-patient-treated-with-iopofosine-i-131?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=cellectar-ir-2026-11&amp;utm_content=sources" target="_blank" rel="noopener">Company press release, Oct 27, 2026</a>: case study of a complete response lasting more than eight years in a heavily pretreated DLBCL patient</li>
+  <li id="fn-5"><a href="https://www.sec.gov/Archives/edgar/data/1279704/000110465926124765/clrb-20260930x10q.htm" target="_blank" rel="noopener">Form 10-Q for the quarter ended Sep 30, 2026</a>: balance sheet, regulatory designations and shares outstanding</li>
+  <li id="fn-6">Company website: <a href="https://www.cellectar.com/?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=cellectar-ir-2026-11&amp;utm_content=sources" target="_blank" rel="noopener">home page</a> and <a href="https://www.cellectar.com/about-us/management-team?utm_source=mediaconsole&amp;utm_medium=landing-page&amp;utm_campaign=cellectar-ir-2026-11&amp;utm_content=sources" target="_blank" rel="noopener">management team</a></li>
+</ol>
+</div>
+<p class="fls">Cellectar Biosciences is a clinical-stage company with no approved products. Trial results on this page are as reported by the company, with the data cut stated; the DLBCL result is a single-patient case study. Milestone dates are the company's own plans and are forward-looking. Financial figures are as filed. Numbered notes link each figure to its source document. Photographs are from the company's website; the membrane and pipeline drawings were made for this page.</p>
+    <p class="fls"><b>About this page:</b> This is an independent design concept and is not the official Cellectar Biosciences investor relations website. It is not affiliated with, endorsed by, or maintained by Cellectar Biosciences, Inc. Figures were assembled from public materials at a point in time and may be outdated; verify every figure against the company's official SEC filings. For official information, visit <a href="https://www.cellectar.com/investors">cellectar.com</a>.</p>
+    <p class="fls"><b>Forward-Looking Statements:</b> This website contains forward-looking statements within the meaning of the Private Securities Litigation Reform Act of 1995, including statements regarding the company's ability to continue as a going concern and to raise additional capital; the timing, conduct and results of its clinical trials, including the planned Phase 3 confirmatory trial and the Phase 1b dosimetry trial of iopofosine I 131 in Waldenström macroglobulinemia and the Phase 1b trial of CLR 125; the timing and outcome of its planned New Drug Application for accelerated approval; regulatory review, designations and approval; its ability to identify partners or collaborators; its reliance on third-party suppliers and manufacturers; competition; and its ability to maintain its Nasdaq listing. These statements involve known and unknown risks, uncertainties, and other factors that may cause actual results to differ materially from those expressed or implied. We undertake no obligation to update any forward-looking statements except as required by law. See the company's SEC filings, including its most recent 10-K and 10-Q, for a full discussion of risk factors.</p>
+    <p class="market-note">Market data, where shown, is delayed at least 15 minutes and provided for this concept only. Real-time quotes and official figures are available through the company's investor relations site and SEC filings. This page shows no share quote. Figures are from the company's Form 10-K for 2025, its Form 10-Q for the quarter ended September 30, 2026, its Form 8-K press releases and its October 2026 corporate presentation, the latest available when this page was built.</p>
+  </div>
+</footer>
+
+<script>
+/* mediaconsole motion: inlined by scaffold.mjs at the end of body, identical on every page; never edit it.
+   Sets html.js, runs the ONE reveal observer (fires the mc:reveal hook), scroll-spy, hamburger aria, and the
+   #hero-motif .paused toggle (off-screen, hidden tab, [data-motif-toggle]). Null-guarded: a failure reveals everything. */
+(function(){
+  var d=document,root=d.documentElement;
+  root.classList.add('js');
+  var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var hasIO='IntersectionObserver' in window;
+  function fire(el,name,detail){
+    var ev;
+    try{ev=new CustomEvent(name,{bubbles:true,detail:detail})}
+    catch(x){ev=d.createEvent('CustomEvent');ev.initCustomEvent(name,true,false,detail)}
+    el.dispatchEvent(ev);
+  }
+  /* mc:reveal fires ONCE per .reveal element, bubbling, as .in lands; detail.reduced is true under reduced motion.
+     Components hook here (counters.js) instead of adding a second observer. */
+  function show(el){
+    if(el.classList.contains('in'))return;
+    el.classList.add('in');
+    fire(el,'mc:reveal',{reduced:reduce});
+  }
+  try{
+    var els=[].slice.call(d.querySelectorAll('.reveal'));
+    if(reduce||!hasIO){els.forEach(show)}
+    else{
+      var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);show(e.target)}})},{threshold:.12});
+      els.forEach(function(el){io.observe(el)});
+    }
+  }catch(err){root.classList.remove('js');[].forEach.call(d.querySelectorAll('.reveal'),function(el){el.classList.add('in')})}
+  try{
+    var burger=d.querySelector('.nav-burger'),links=d.getElementById('nav-links'),nav=d.querySelector('.site-nav');
+    if(burger&&links){
+      var setOpen=function(o){links.classList.toggle('open',o);burger.setAttribute('aria-expanded',o?'true':'false')};
+      burger.addEventListener('click',function(){setOpen(!links.classList.contains('open'))});
+      links.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))setOpen(false)});
+      d.addEventListener('keydown',function(e){if((e.key==='Escape'||e.key==='Esc')&&links.classList.contains('open')){setOpen(false);burger.focus()}});
+    }
+    if(nav){var onScroll=function(){nav.classList.toggle('scrolled',window.scrollY>8)};window.addEventListener('scroll',onScroll,{passive:true});onScroll()}
+  }catch(err){}
+  try{
+    var na=[].slice.call(d.querySelectorAll('.nav-links a[href^="#"]:not(.btn)'));
+    if(na.length&&hasIO){
+      var so=new IntersectionObserver(function(en){en.forEach(function(e){
+        if(!e.isIntersecting)return;var id='#'+e.target.id;
+        na.forEach(function(a){var on=a.getAttribute('href')===id;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+      })},{rootMargin:'-40% 0px -55% 0px'});
+      na.forEach(function(a){var t=d.getElementById(a.getAttribute('href').slice(1));if(t)so.observe(t)});
+    }
+  }catch(err){}
+  /* hero motif pause: toggles .paused on #hero-motif (off-screen, hidden tab, or the user's [data-motif-toggle]).
+     The class is the whole contract: substrate CSS pauses every CSS animation inside it; JS motifs watch it (wave.js). */
+  try{
+    var motif=d.getElementById('hero-motif');
+    if(motif&&!reduce){
+      var hero=d.getElementById('hero')||motif,hv=true,user=false,tg=[].slice.call(d.querySelectorAll('[data-motif-toggle]'));
+      var sm=function(){var p=user||!hv||d.hidden;motif.classList.toggle('paused',p)};
+      if(hasIO)new IntersectionObserver(function(en){en.forEach(function(e){hv=e.isIntersecting});sm()},{threshold:0}).observe(hero);
+      d.addEventListener('visibilitychange',sm);
+      tg.forEach(function(b){
+        b.setAttribute('aria-pressed','false');
+        b.addEventListener('click',function(){user=!user;tg.forEach(function(t){t.setAttribute('aria-pressed',user?'true':'false')});sm()});
+      });
+    }
+  }catch(err){}
+})();
+</script>
+</body>
+</html>
